@@ -1,5 +1,6 @@
 package com.example.IssueTracker.service;
 
+import com.example.IssueTracker.dto.IssueDTO;
 import com.example.IssueTracker.entity.IssueEntity;
 import com.example.IssueTracker.entity.UserEntity;
 import com.example.IssueTracker.enums.IssueStatus;
@@ -7,6 +8,7 @@ import com.example.IssueTracker.repository.IssueRepository;
 import com.example.IssueTracker.repository.UserRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -22,13 +24,32 @@ public class IssueService {
     }
 
     // Create Issue
-    public IssueEntity createIssue(IssueEntity issue) {
-        return issueRepository.save(issue);
+    public IssueDTO createIssue(IssueEntity issue) {
+        final IssueEntity issueEntity= issueRepository.save(issue);
+        final IssueDTO issueDTO = new IssueDTO();
+        issueDTO.setId(issueEntity.getId());
+        issueDTO.setIssuetitle(issueEntity.getIssuetitle());
+        issueDTO.setIssuedescription(issueEntity.getIssuedescription());
+        issueDTO.setIssueStatus(issueEntity.getIssueStatus());
+        issueDTO.setPriority(issueEntity.getPriority());
+        return issueDTO;
     }
 
     // Get All Issues
-    public List<IssueEntity> getAllIssues() {
-        return issueRepository.findAll();
+    public List<IssueDTO> getAllIssues() {
+        final List<IssueEntity> issueEntityList= issueRepository.findAll();
+        List<IssueDTO> issueDTOList = new ArrayList<>();
+        for(IssueEntity issueEntity: issueEntityList)
+        {
+            IssueDTO issueDTO = new IssueDTO();
+            issueDTO.setId(issueEntity.getId());
+            issueDTO.setIssuetitle(issueEntity.getIssuetitle());
+            issueDTO.setIssuedescription(issueEntity.getIssuedescription());
+            issueDTO.setIssueStatus(issueEntity.getIssueStatus());
+            issueDTO.setPriority(issueEntity.getPriority());
+            issueDTOList.add(issueDTO);
+        }
+        return issueDTOList;
     }
 
     // Get Issue By Id

@@ -1,5 +1,6 @@
 package com.example.IssueTracker.controller;
 
+import com.example.IssueTracker.dto.IssueDTO;
 import com.example.IssueTracker.entity.IssueEntity;
 import com.example.IssueTracker.enums.IssueStatus;
 import com.example.IssueTracker.service.IssueService;
@@ -19,13 +20,13 @@ public class IssueController {
 
     // Create Issue
     @PostMapping
-    public IssueEntity createIssue(@RequestBody IssueEntity issue) {
+    public IssueDTO createIssue(@RequestBody IssueEntity issue) {
         return issueService.createIssue(issue);
     }
 
     // Get All Issues
     @GetMapping
-    public List<IssueEntity> getAllIssues() {
+    public List<IssueDTO> getAllIssues() {
         return issueService.getAllIssues();
     }
 
@@ -36,10 +37,10 @@ public class IssueController {
 
     //assign issue to user
     @PutMapping("/{issueId}/assign/{userId}")
-    public IssueEntity assignIssueToUser(@PathVariable Long issueId, @PathVariable Long userId)
-    {
-         return  issueService.assignIssueToUser(issueId,userId);
+    public IssueEntity assignIssueToUser(@PathVariable Long issueId, @PathVariable Long userId) {
+        return issueService.assignIssueToUser(issueId, userId);
     }
+
     // Update Issue
     @PutMapping("/{id}")
     public IssueEntity updateIssue(@PathVariable Long id,
