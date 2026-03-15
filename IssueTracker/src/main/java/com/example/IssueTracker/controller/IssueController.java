@@ -1,7 +1,9 @@
 package com.example.IssueTracker.controller;
 
+import com.example.IssueTracker.dto.IssueDTO;
 import com.example.IssueTracker.entity.IssueEntity;
 import com.example.IssueTracker.enums.IssueStatus;
+import com.example.IssueTracker.mapper.IssueMapper;
 import com.example.IssueTracker.service.IssueService;
 import org.springframework.web.bind.annotation.*;
 
@@ -19,40 +21,51 @@ public class IssueController {
 
     // Create Issue
     @PostMapping
-    public IssueEntity createIssue(@RequestBody IssueEntity issue) {
-        return issueService.createIssue(issue);
+    public IssueDTO createIssue(@RequestBody IssueEntity issue) {
+        IssueEntity issueentity = issueService.createIssue(issue);
+        return IssueMapper.toDTO(issueentity);
     }
 
     // Get All Issues
     @GetMapping
-    public List<IssueEntity> getAllIssues() {
-        return issueService.getAllIssues();
+    public List<IssueDTO> getAllIssues() {
+        List<IssueEntity> issueEntity = issueService.getAllIssues();
+        return IssueMapper.toGDTO(issueEntity);
     }
 
     @GetMapping("/{id}")
-    public IssueEntity getIssueById(@PathVariable Long id) {
-        return issueService.getIssueById(id);
+
+    public IssueDTO getIssueById(@PathVariable Long id) {
+
+        IssueEntity issueEntity = issueService.getIssueById(id);
+        return IssueMapper.toDTO(issueEntity);
+
     }
 
     //assign issue to user
     @PutMapping("/{issueId}/assign/{userId}")
-    public IssueEntity assignIssueToUser(@PathVariable Long issueId, @PathVariable Long userId)
+    public IssueDTO assignIssueToUser(@PathVariable Long issueId, @PathVariable Long userId)
     {
-         return  issueService.assignIssueToUser(issueId,userId);
+        IssueEntity issueEntity = issueService.assignIssueToUser(issueId,userId);
+         return  IssueMapper.toDTO(issueEntity);
     }
     // Update Issue
     @PutMapping("/{id}")
-    public IssueEntity updateIssue(@PathVariable Long id,
+    public IssueDTO updateIssue(@PathVariable Long id,
                                    @RequestBody IssueEntity issue) {
-        return issueService.updateIssue(id, issue);
+
+        IssueEntity issueEntity = issueService.updateIssue(id, issue);
+        return IssueMapper.toDTO(issueEntity);
     }
 
     @PatchMapping("/{issueId}/status")
-    public IssueEntity changeIssueStatus(
+    public IssueDTO changeIssueStatus(
             @PathVariable Long issueId,
             @RequestParam IssueStatus changedStatus) {
 
-        return issueService.changeIssueStatus(issueId, changedStatus);
+        IssueEntity issueEntity = issueService.changeIssueStatus(issueId, changedStatus);
+
+        return IssueMapper.toDTO(issueEntity);
     }
 
     // Delete Issue
