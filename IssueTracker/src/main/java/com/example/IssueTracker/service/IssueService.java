@@ -1,5 +1,6 @@
 package com.example.IssueTracker.service;
 
+import com.example.IssueTracker.dto.FilterationRelatedRequestDTO;
 import com.example.IssueTracker.dto.IssueDTO;
 import com.example.IssueTracker.entity.IssueEntity;
 import com.example.IssueTracker.entity.UserEntity;
@@ -10,6 +11,10 @@ import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
+
+import static java.util.stream.Nodes.collect;
+import static org.hibernate.internal.util.collections.ArrayHelper.forEach;
 
 @Service
 public class IssueService {
@@ -34,6 +39,7 @@ public class IssueService {
         issueDTO.setPriority(issueEntity.getPriority());
         return issueDTO;
     }
+    
 
     // Get All Issues
     public List<IssueDTO> getAllIssues() {
@@ -102,5 +108,25 @@ public class IssueService {
 
         return issueRepository.save(issue);
 
+    }
+
+    public List<IssueDTO> getFileterdData(final FilterationRelatedRequestDTO filterationRelatedRequestDTO){
+        List<UserEntity> userEntities=userRepository.findAllByEmail((filterationRelatedRequestDTO.getAssignedUserList());
+        List<IssueEntity> issueEntities=issueRepository.findIssueEntitiesByCreatedAtAndIssueStatusInAndAssignedToIn(
+                filterationRelatedRequestDTO.getCreatedAt(),
+                filterationRelatedRequestDTO.getIssueStatusList(),
+                userEntities
+        );
+        return issueEntities.stream().map(this::toDto).collect(Collectors.toList());
+    }
+    
+    private IssueDTO toDto(IssueEntity issueEntity) {
+        IssueDTO issueDTO = new IssueDTO();
+        issueDTO.setId(issueEntity.getId());
+        issueDTO.setIssuetitle(issueEntity.getIssuetitle());
+        issueDTO.setIssuedescription(issueEntity.getIssuedescription());
+        issueDTO.setIssueStatus(issueEntity.getIssueStatus());
+        issueDTO.setPriority(issueEntity.getPriority());
+        return issueDTO;
     }
 }

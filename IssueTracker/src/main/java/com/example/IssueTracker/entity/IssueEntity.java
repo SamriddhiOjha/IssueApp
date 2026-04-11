@@ -16,20 +16,27 @@ public class IssueEntity {
     private Long id;
 
     private String issuetitle;
+
     private String issuedescription;
+
     @Enumerated(EnumType.STRING)
     private IssueStatus issueStatus;
+
     @Enumerated(EnumType.STRING)
     private Priority priority;
+
     @ManyToOne
     @JoinColumn(name = "assigned_to")
     private UserEntity assignedTo;
+
     @ManyToOne
     @JoinColumn(name = "reported_by")
     private UserEntity reportedBy;
+
     private LocalDate dueDate;
 
     private LocalDateTime createdAt;
+
     private LocalDateTime updatedAt;
 
     public UserEntity getAssignedTo() {
@@ -111,8 +118,5 @@ public class IssueEntity {
     public void setUpdatedAt(LocalDateTime updatedAt) {
         this.updatedAt = updatedAt;
     }
-
-
-
 
 }
