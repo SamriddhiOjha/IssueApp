@@ -17,13 +17,6 @@ public class UserController {
     public UserController(UserService userService) {
         this.userService = userService;
     }
-
-    // Create User
-   /* @PostMapping
-    public UserEntity createUser(@RequestBody UserEntity user) {
-        return userService.createUser(user);
-    }*/
-
     @PostMapping
     public UserDTO createUser(@RequestBody UserEntity user) {
         return UserMapper.toDTO(userService.createUser(user));
