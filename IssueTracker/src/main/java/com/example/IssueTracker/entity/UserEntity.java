@@ -10,7 +10,6 @@ import java.time.LocalDateTime;
 @Table(name = "users")
 public class UserEntity {
 
-
     public UserEntity() {
     }
 

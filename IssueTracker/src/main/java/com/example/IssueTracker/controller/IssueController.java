@@ -34,12 +34,10 @@ public class IssueController {
     }
 
     @GetMapping("/{id}")
-
     public IssueDTO getIssueById(@PathVariable Long id) {
 
         IssueEntity issueEntity = issueService.getIssueById(id);
         return IssueMapper.toDTO(issueEntity);
-
     }
 
     //assign issue to user
@@ -59,12 +57,9 @@ public class IssueController {
     }
 
     @PatchMapping("/{issueId}/status")
-    public IssueDTO changeIssueStatus(
-            @PathVariable Long issueId,
-            @RequestParam IssueStatus changedStatus) {
+    public IssueDTO changeIssueStatus(@PathVariable Long issueId, @RequestParam IssueStatus changedStatus) {
 
         IssueEntity issueEntity = issueService.changeIssueStatus(issueId, changedStatus);
-
         return IssueMapper.toDTO(issueEntity);
     }
 
