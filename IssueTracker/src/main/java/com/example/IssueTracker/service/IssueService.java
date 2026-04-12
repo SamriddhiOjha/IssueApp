@@ -13,8 +13,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import static java.util.stream.Nodes.collect;
-import static org.hibernate.internal.util.collections.ArrayHelper.forEach;
 
 @Service
 public class IssueService {
@@ -111,7 +109,7 @@ public class IssueService {
     }
 
     public List<IssueDTO> getFileterdData(final FilterationRelatedRequestDTO filterationRelatedRequestDTO){
-        List<UserEntity> userEntities=userRepository.findAllByEmail((filterationRelatedRequestDTO.getAssignedUserList());
+        List<UserEntity> userEntities=userRepository.findAllByEmailIsIn(filterationRelatedRequestDTO.getAssignedUserList());
         List<IssueEntity> issueEntities=issueRepository.findIssueEntitiesByCreatedAtAndIssueStatusInAndAssignedToIn(
                 filterationRelatedRequestDTO.getCreatedAt(),
                 filterationRelatedRequestDTO.getIssueStatusList(),
